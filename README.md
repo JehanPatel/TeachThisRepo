@@ -65,18 +65,13 @@ docker run -p 3001:3001 teachthisrepo
 
 ## Optional: `@jehanpatel/free-tier-cascade`
 
-By default, `server/llm.ts` uses a built-in `fetch` adapter targeting OpenAI-compatible `/chat/completions` endpoints (no GitHub Packages auth required). To opt in to `@jehanpatel/free-tier-cascade`:
+By default, `server/llm.ts` uses a built-in `fetch` adapter targeting OpenAI-compatible `/chat/completions` endpoints. To opt in to the published npm package [`@jehanpatel/free-tier-cascade`](https://www.npmjs.com/package/@jehanpatel/free-tier-cascade) (no GitHub Packages token required):
 
-1. Copy `.npmrc.example` to `.npmrc` (never commit `.npmrc` or tokens):
-   ```ini
-   @jehanpatel:registry=https://npm.pkg.github.com
-   //npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
-   ```
-2. Set `GITHUB_PACKAGES_TOKEN` in your environment and install as an optional dependency:
+1. Install it as an optional dependency:
    ```bash
-   npm install --save-optional @jehanpatel/free-tier-cascade
+   npm i @jehanpatel/free-tier-cascade
    ```
-3. Set `FREE_TIER_CASCADE_PACKAGE=@jehanpatel/free-tier-cascade` in `.env` (or your host's environment variables) and restart. The **ProviderBadge** in the header will show `cascade` mode automatically.
+2. Set `FREE_TIER_CASCADE_PACKAGE=@jehanpatel/free-tier-cascade` in `.env` (or your host's environment variables) and restart. The **ProviderBadge** in the header will show `cascade` mode automatically.
 
 ## Available npm Scripts
 
