@@ -221,9 +221,14 @@ export async function fetchAndUnpackRepo(rawUrl: string): Promise<IngestedArchiv
     response = await fetch(apiUrl, {
       headers,
       redirect: "follow",
-      signal: AbortSignal.timeout(20_000),
+      signal: AbortSignal.timeout(60_000),
     });
   } catch (err) {
+    if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
+      throw new Error(
+        `GitHub download timed out after 60s for ${ref.owner}/${ref.repo}. Try again or check your connection.`
+      );
+    }
     const msg = err instanceof Error ? err.message : String(err);
     throw new Error(`Network error fetching GitHub tarball: ${msg}`);
   }
@@ -242,7 +247,18 @@ export async function fetchAndUnpackRepo(rawUrl: string): Promise<IngestedArchiv
     throw new Error(`GitHub returned HTTP ${response.status} while downloading the repository archive.`);
   }
 
-  const arrayBuffer = await response.arrayBuffer();
+  let arrayBuffer: ArrayBuffer;
+  try {
+    arrayBuffer = await response.arrayBuffer();
+  } catch (err) {
+    if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
+      throw new Error(
+        `GitHub download timed out after 60s while downloading archive body for ${ref.owner}/${ref.repo}.`
+      );
+    }
+    const msg = err instanceof Error ? err.message : String(err);
+    throw new Error(`Failed while downloading GitHub archive: ${msg}`);
+  }
   const gzBuffer = Buffer.from(arrayBuffer);
 
   let tarBuffer: Buffer;

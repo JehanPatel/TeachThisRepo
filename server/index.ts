@@ -650,4 +650,4 @@ const port = Number(process.env.PORT || 3001);
 console.log(
   `TeachThisRepo listening on http://localhost:${port}${existsSync(webDistDir) ? " (serving web/dist)" : " (API only)"}`
 );
-serve({ fetch: app.fetch, port });
+serve({ fetch: app.fetch, port, hostname: "0.0.0.0" });

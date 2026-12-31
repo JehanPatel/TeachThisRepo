@@ -6,7 +6,7 @@
   "description": "Local-first, zero-database web app that turns any public GitHub repository into an interactive, guided crash course.",
   "scripts": {
     "dev": "concurrently -k -n server,web -c gray,white \"npm run dev:server\" \"npm run dev:web\"",
-    "dev:server": "tsx watch server/index.ts",
+    "dev:server": "tsx server/index.ts",
     "dev:web": "vite --config web/vite.config.ts",
     "build": "npm run build:web && npm run build:server",
     "build:web": "vite build --config web/vite.config.ts",

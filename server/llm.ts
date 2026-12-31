@@ -339,7 +339,7 @@ export async function generateCompletion(
       try {
         const response = await fetch(provider.endpoint, {
           method: "POST",
-          signal: AbortSignal.timeout(45_000),
+          signal: AbortSignal.timeout(90_000),
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${provider.apiKey}`,
@@ -412,13 +412,20 @@ export async function generateCompletion(
           },
         };
       } catch (err) {
+        const isTimeout =
+          err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError");
         attempts.push({
           provider: provider.name,
           model,
-          status: "network_error",
-          error: err instanceof Error ? err.message : String(err),
+          status: isTimeout ? "timeout" : "network_error",
+          error: isTimeout
+            ? `${provider.name}/${model} timed out after 90s`
+            : err instanceof Error
+              ? err.message
+              : String(err),
           latencyMs: Date.now() - start,
         });
+        if (isTimeout) continue;
         break;
       }
     }
