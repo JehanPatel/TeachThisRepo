@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-server/
+web/dist/
+.env
+.env.local
+.npmrc
+*.log
+.DS_Store
+Thumbs.db
