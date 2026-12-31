@@ -1,4 +1,4 @@
-# Optional: Configure GitHub Packages to install @<username>/free-tier-cascade
-# Replace <username> with your lowercase GitHub username and set GITHUB_PACKAGES_TOKEN in your environment.
-# @<username>:registry=https://npm.pkg.github.com
+# Optional: Configure GitHub Packages to install @jehanpatel/free-tier-cascade
+# Set GITHUB_PACKAGES_TOKEN in your environment before running npm install.
+# @jehanpatel:registry=https://npm.pkg.github.com
 # //npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
